@@ -75,8 +75,8 @@
   <section class="weights wrap">
     <div>
       <h2>Light in memory</h2>
-      <p>Rowjet needs about a third of the next tool built with Java or web technology, and about a ninth of the largest. HeidiSQL, the other native program here, needs even less.</p>
-      <ol class="bars" aria-label="Memory after starting, in megabytes">
+      <p><strong>On Windows, Rowjet needs about 22 MB</strong> with one empty tab, as Task Manager shows it. The chart compares six tools on Linux, which counts memory differently. There, Rowjet needs about a third of the next tool built with Java or web technology, and about a ninth of the largest. HeidiSQL, the other native program here, needs even less.</p>
+      <ol class="bars" aria-label="Memory after starting on Linux, in megabytes">
         <li><div class="who">HeidiSQL</div><div class="track"><div class="fill" style="--v:0.0717"></div><div class="time">51 MB</div></div></li>
         <li class="us"><div class="who">Rowjet</div><div class="track"><div class="fill" style="--v:0.0858"></div><div class="time">61 MB</div></div></li>
         <li><div class="who">DbGate</div><div class="track"><div class="fill" style="--v:0.3221"></div><div class="time">229 MB</div></div></li>
@@ -109,8 +109,8 @@
       </div>
       <div class="facts">
         <p><strong>Smooth to scroll.</strong> Through all million rows, 95 of 100 frames came within 14.4 ms. None took more than 25 ms.</p>
-        <p><strong>Small in memory.</strong> With every one of the 30 million values loaded, Rowjet used 559 MB. With one empty tab it used 97 MB. Both include loaded files.</p>
-        <p class="fine">The slowest of five runs, on Windows 11 with a Ryzen 7 5700X, 32 GB of memory and a GeForce RTX 4060. The table was in SQLite. Measured on 28 December 2026 with a development version.</p>
+        <p><strong>Small in memory.</strong> With every one of the 30 million values loaded, Rowjet used 465 MB. With one empty tab it used 22 MB. Task Manager shows the same kind of figure.</p>
+        <p class="fine">The slowest or largest of five runs, on Windows 11 with a Ryzen 7 5700X, 32 GB of memory and a GeForce RTX 4060. The table was in SQLite. Times were measured on 28 December 2026 with a development version, memory on 1 January 2027 with the code of version 1.1.0 and one small later change.</p>
       </div>
     </div>
   </section>
@@ -173,10 +173,11 @@
         <p>“Ready” is when 99.5 percent of the picture on screen matches the finished window. “Memory” is what all processes of a tool allocated for themselves a few seconds later, as a system monitor shows it. The next column adds the program files and libraries they had loaded, including those for drawing without a graphics card. With a graphics card, Rowjet allocated 72 MB.</p>
         <p>The computer has a Ryzen 7 5700X and 32 GB of memory and runs Zorin OS 18.2. The screen was a virtual one of 1600 by 1000 pixels, which the processor draws without help from the graphics card.</p>
         <p>The tests ran on Linux because all six tools can be started there the same way. On Windows 11, with a graphics card and a real screen, Rowjet took 0.77 to 0.91 seconds to start. Results on your computer will differ.</p>
+        <p>Memory on Windows is the “private working set”, which is what Task Manager shows in its list of processes. We read it ten seconds after the start, in five runs: 21 to 22 MB with one empty tab. Counting the program files and libraries that Windows can share between programs, it was 73 to 76 MB. We have not measured the other tools on Windows, so don’t compare these figures with the table.</p>
       </div>
       <div class="scroll" tabindex="0" role="region" aria-label="All results">
       <table>
-        <thead><tr><th scope="col">Tool</th><th scope="col">Built with</th><th scope="col">Ready, middle</th><th scope="col">Fastest to slowest</th><th scope="col">Memory</th><th scope="col">With loaded files</th><th scope="col">Processes</th><th scope="col">Windows installer</th></tr></thead>
+        <thead><tr><th scope="col">Tool</th><th scope="col">Built with</th><th scope="col">Ready, middle</th><th scope="col">Fastest to slowest</th><th scope="col">Memory on Linux</th><th scope="col">With loaded files</th><th scope="col">Processes</th><th scope="col">Windows installer</th></tr></thead>
         <tbody>
           <tr><th scope="row">Rowjet </th><td>Rust</td><td>0.34 s</td><td>0.34 to 0.63 s</td><td>61 MB</td><td>178 MB</td><td>1</td><td>13 MB</td></tr>
           <tr><th scope="row">HeidiSQL 12.23</th><td>Pascal</td><td>0.71 s</td><td>0.70 to 1.31 s</td><td>51 MB</td><td>76 MB</td><td>2</td><td>18 MB</td></tr>

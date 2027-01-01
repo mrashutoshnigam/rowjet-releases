@@ -8,7 +8,7 @@ A native database IDE for Windows, macOS and Linux that opens in under a second.
 
 ## How it compares
 
-| Tool | Ready after | Memory | Windows installer |
+| Tool | Ready after | Memory on Linux | Windows installer |
 | --- | ---: | ---: | ---: |
 | Rowjet | 0.34 s | 61 MB | 13 MB |
 | HeidiSQL 12.23 | 0.71 s | 51 MB | 18 MB |
@@ -17,7 +17,9 @@ A native database IDE for Windows, macOS and Linux that opens in under a second.
 | Beekeeper Studio 6.3.7 | 2.55 s | 711 MB | 282 MB |
 | DBeaver Community 26.3.1 | 3.95 s | 482 MB | 120 MB |
 
-We measured this on 1 January 2027 on one Linux computer with a virtual screen. Each time is the middle one of five starts. Installer sizes are those of the Windows downloads. [How we measured](https://mrashutoshnigam.github.io/rowjet-releases/#method) has the details and limits.
+**On Windows, Rowjet needs about 22 MB of memory** with one empty tab, as Task Manager shows it. That is the largest of five runs on Windows 11. Linux counts memory differently, and we have not measured the other tools on Windows, so don't compare this figure with the table.
+
+We measured the table on 1 January 2027 on one Linux computer with a virtual screen. Each time is the middle one of five starts. Installer sizes are those of the Windows downloads. [How we measured](https://mrashutoshnigam.github.io/rowjet-releases/#method) has the details and limits.
 
 ## What it does
 

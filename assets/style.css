@@ -219,6 +219,7 @@ thead th, tbody th { font-weight: 650; }
 .systems code { display: inline-block; overflow-wrap: anywhere; color: var(--lilac); }
 .systems .hash { font-size: .8125rem; line-height: 1.5; }
 .star { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; margin-top: clamp(2rem, 4vw, 3rem); font-size: 1.2rem; }
+.star img { width: 100%; height: 56px; object-fit: cover; object-position: right; border-radius: 8px; }
 .button.none { background: none; box-shadow: inset 0 0 0 2px #6a5bb5; color: #d5cdf0; cursor: default; }
 .intro .fine a { color: inherit; }
 

@@ -42,9 +42,9 @@ const once = (element, share, run) => {
         pen.fillText(value, x, y + 31);
       };
       const state = states[(i * 5) % states.length];
-      pen.font = '600 36px Archivo, "Segoe UI", sans-serif';
+      pen.font = '600 36px "Red Hat Text", "Segoe UI", sans-serif';
       text(`${first[(i * 7) % first.length]} ${second[(i * 4) % second.length]}`, 40, "#26243a");
-      pen.font = '500 36px Archivo, "Segoe UI", sans-serif';
+      pen.font = '500 36px "Red Hat Text", "Segoe UI", sans-serif';
       text(cities[(i * 3) % cities.length], 620, "#26243a");
       text(state, 920, inks[state]);
       text((((i * 7919) % 90000) / 100 + 12).toFixed(2), 1390, "#26243a", "right");
@@ -139,7 +139,7 @@ const once = (element, share, run) => {
   fly.hidden = calm.matches || !gl;
   if (!gl) return;
   canvas.addEventListener("webglcontextlost", () => { cancelAnimationFrame(flight); canvas.hidden = true; fly.hidden = true; });
-  document.fonts.load('600 36px Archivo').catch(() => {}).then(() => {
+  document.fonts.load('600 36px "Red Hat Text"').catch(() => {}).then(() => {
     setup();
     draw(at, 0);
     new ResizeObserver(() => { if (!flight) draw(at, 0); }).observe(canvas);

@@ -191,26 +191,14 @@ const once = (element, share, run) => {
 
 // Points the buttons at the files of the newest release. Without an answer they open its page.
 (async () => {
-  const systems = {
-    windows: { name: "Windows", ending: ".exe" },
-    macos: { name: "macOS", ending: ".dmg" },
-    linux: { name: "Linux", ending: ".deb" },
-  };
-  // Phones have no file, so the button at the top leads to the list for them.
-  const mine = () => {
-    const agent = navigator.userAgent;
-    if (/Android|iPhone|iPad|CrOS/.test(agent) || navigator.maxTouchPoints > 1 && /Macintosh/.test(agent)) return null;
-    if (/Windows/.test(agent)) return "windows";
-    if (/Macintosh/.test(agent)) return "macos";
-    return /Linux/.test(agent) ? "linux" : null;
-  };
+  const endings = { windows: ".exe", macos: ".dmg", linux: ".deb" };
   try {
     const answer = await fetch("https://api.github.com/repos/mrashutoshnigam/rowjet-releases/releases/latest");
     if (!answer.ok) return;
     const release = await answer.json();
     const version = release.tag_name.replace(/^v/, "");
     document.querySelectorAll("[data-version]").forEach((place) => (place.textContent = `Version ${version}. `));
-    for (const [id, { name, ending }] of Object.entries(systems)) {
+    for (const [id, ending] of Object.entries(endings)) {
       const place = document.querySelector(`[data-system="${id}"]`);
       const link = place.querySelector("[data-file]");
       const file = release.assets.find((asset) => asset.name.endsWith(ending));
@@ -228,11 +216,6 @@ const once = (element, share, run) => {
         hash.className = "hash";
         hash.append("SHA-256 ", Object.assign(document.createElement("code"), { textContent: file.digest.slice(7) }));
         place.querySelector(".steps").append(hash);
-      }
-      if (id === mine()) {
-        const get = document.getElementById("get");
-        get.href = file.browser_download_url;
-        get.textContent = `Download for ${name}`;
       }
     }
   } catch {

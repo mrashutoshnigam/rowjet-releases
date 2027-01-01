@@ -1,6 +1,6 @@
 # Rowjet
 
-A native database IDE for Windows, macOS and Linux that opens in under a second. It works with SQLite files and SQL Server; PostgreSQL, MySQL and Oracle are planned.
+A native database IDE for Windows that opens in about a second. It is also there for macOS, as a preview, and for Linux. It works with SQLite files and SQL Server; PostgreSQL, MySQL and Oracle are planned.
 
 **[Visit the website](https://mrashutoshnigam.github.io/rowjet-releases/)** or **[download the latest version](https://github.com/mrashutoshnigam/rowjet-releases/releases/latest)**
 
@@ -8,18 +8,13 @@ A native database IDE for Windows, macOS and Linux that opens in under a second.
 
 ## How it compares
 
-| Tool | Ready after | Memory on Linux | Windows installer |
+| Tool | Ready after | Memory | Program folder |
 | --- | ---: | ---: | ---: |
-| Rowjet | 0.34 s | 61 MB | 13 MB |
-| HeidiSQL 12.23 | 0.71 s | 51 MB | 18 MB |
-| DbGate 7.4.0 | 1.00 s | 229 MB | 151 MB |
-| DBX 0.6.86 | 1.07 s | 249 MB | 38 MB |
-| Beekeeper Studio 6.3.7 | 2.55 s | 711 MB | 282 MB |
-| DBeaver Community 26.3.1 | 3.95 s | 482 MB | 120 MB |
+| Rowjet | 1.07 s | 22 MB | 44 MB |
+| HeidiSQL 12.23 | 1.47 s | 17 MB | 85 MB |
+| SQL Server Management Studio 22.13 | 2.84 s | 264 MB | 2,933 MB |
 
-**On Windows, Rowjet needs about 23 MB of memory** with one empty tab, as Task Manager shows it. That is the largest of five runs on Windows 11. Linux counts memory differently, and we have not measured the other tools on Windows, so don't compare this figure with the table.
-
-We measured the table on 1 January 2027 on one Linux computer with a virtual screen. Each time is the middle one of five starts. Installer sizes are those of the Windows downloads. [How we measured](https://mrashutoshnigam.github.io/rowjet-releases/#method) has the details and limits.
+We measured this on 1 January 2027 on one Windows 11 computer. Times and memory are the middle ones of five starts, with no database connected. HeidiSQL opens only its small session manager then. Memory is what Task Manager shows. [How we measured](https://mrashutoshnigam.github.io/rowjet-releases/#method) has the details and limits.
 
 ## What it does
 

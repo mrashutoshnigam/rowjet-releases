@@ -42,9 +42,9 @@ const once = (element, share, run) => {
         pen.fillText(value, x, y + 31);
       };
       const state = states[(i * 5) % states.length];
-      pen.font = '600 36px Archivo, "Segoe UI", sans-serif';
+      pen.font = '600 36px "Red Hat Text", "Segoe UI", sans-serif';
       text(`${first[(i * 7) % first.length]} ${second[(i * 4) % second.length]}`, 40, "#26243a");
-      pen.font = '500 36px Archivo, "Segoe UI", sans-serif';
+      pen.font = '500 36px "Red Hat Text", "Segoe UI", sans-serif';
       text(cities[(i * 3) % cities.length], 620, "#26243a");
       text(state, 920, inks[state]);
       text((((i * 7919) % 90000) / 100 + 12).toFixed(2), 1390, "#26243a", "right");
@@ -139,7 +139,7 @@ const once = (element, share, run) => {
   fly.hidden = calm.matches || !gl;
   if (!gl) return;
   canvas.addEventListener("webglcontextlost", () => { cancelAnimationFrame(flight); canvas.hidden = true; fly.hidden = true; });
-  document.fonts.load('600 36px Archivo').catch(() => {}).then(() => {
+  document.fonts.load('600 36px "Red Hat Text"').catch(() => {}).then(() => {
     setup();
     draw(at, 0);
     new ResizeObserver(() => { if (!flight) draw(at, 0); }).observe(canvas);
@@ -191,26 +191,14 @@ const once = (element, share, run) => {
 
 // Points the buttons at the files of the newest release. Without an answer they open its page.
 (async () => {
-  const systems = {
-    windows: { name: "Windows", ending: ".exe" },
-    macos: { name: "macOS", ending: ".dmg" },
-    linux: { name: "Linux", ending: ".deb" },
-  };
-  // Phones have no file, so the button at the top leads to the list for them.
-  const mine = () => {
-    const agent = navigator.userAgent;
-    if (/Android|iPhone|iPad|CrOS/.test(agent) || navigator.maxTouchPoints > 1 && /Macintosh/.test(agent)) return null;
-    if (/Windows/.test(agent)) return "windows";
-    if (/Macintosh/.test(agent)) return "macos";
-    return /Linux/.test(agent) ? "linux" : null;
-  };
+  const endings = { windows: ".exe", macos: ".dmg", linux: ".deb" };
   try {
     const answer = await fetch("https://api.github.com/repos/mrashutoshnigam/rowjet-releases/releases/latest");
     if (!answer.ok) return;
     const release = await answer.json();
     const version = release.tag_name.replace(/^v/, "");
     document.querySelectorAll("[data-version]").forEach((place) => (place.textContent = `Version ${version}. `));
-    for (const [id, { name, ending }] of Object.entries(systems)) {
+    for (const [id, ending] of Object.entries(endings)) {
       const place = document.querySelector(`[data-system="${id}"]`);
       const link = place.querySelector("[data-file]");
       const file = release.assets.find((asset) => asset.name.endsWith(ending));
@@ -228,11 +216,6 @@ const once = (element, share, run) => {
         hash.className = "hash";
         hash.append("SHA-256 ", Object.assign(document.createElement("code"), { textContent: file.digest.slice(7) }));
         place.querySelector(".steps").append(hash);
-      }
-      if (id === mine()) {
-        const get = document.getElementById("get");
-        get.href = file.browser_download_url;
-        get.textContent = `Download for ${name}`;
       }
     }
   } catch {

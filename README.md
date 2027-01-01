@@ -1,6 +1,6 @@
 # Rowjet
 
-A native database IDE for Windows that opens in about a second. It is also there for macOS, as a preview, and for Linux. It works with SQLite files and SQL Server; PostgreSQL, MySQL and Oracle are planned.
+A native database IDE for Windows that opens in under a second: its window is there within 0.76 seconds. It is also there for macOS, as a preview, and for Linux. It works with SQLite files and SQL Server; PostgreSQL, MySQL and Oracle are planned.
 
 **[Visit the website](https://mrashutoshnigam.github.io/rowjet-releases/)** or **[download the latest version](https://github.com/mrashutoshnigam/rowjet-releases/releases/latest)**
 
@@ -14,7 +14,7 @@ A native database IDE for Windows that opens in about a second. It is also there
 | HeidiSQL 12.23 | 1.47 s | 17 MB | 85 MB |
 | SQL Server Management Studio 22.13 | 2.84 s | 264 MB | 2,933 MB |
 
-We measured this on 1 January 2027 on one Windows 11 computer. Times and memory are the middle ones of five starts, with no database connected. HeidiSQL opens only its small session manager then. Memory is what Task Manager shows. [How we measured](https://mrashutoshnigam.github.io/rowjet-releases/#method) has the details and limits.
+We measured this on 1 January 2027 on one Windows 11 computer. Times and memory are the middle ones of five starts, with no database connected. HeidiSQL opens only its small session manager then. Memory is what Task Manager shows. “Ready” is when the window on screen looks finished, after Windows has faded it in. The 0.76 seconds are until Rowjet hands its first picture to the screen, which 19 of 20 starts managed. [How we measured](https://mrashutoshnigam.github.io/rowjet-releases/#method) has the details and limits.
 
 ## What it does
 

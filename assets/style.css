@@ -166,7 +166,7 @@ main > .weights { padding-top: 0; }
 .million h2 { font-size: clamp(1.9rem, 5.2vw, 4.5rem); line-height: 1.02; letter-spacing: -.032em; }
 .scale { position: relative; margin: clamp(3rem, 6vw, 5rem) 0 clamp(6rem, 9vw, 7.5rem); height: 16px; }
 .span { position: absolute; inset: 0; background: #7b68d6; border-radius: 0 4px 4px 0; transform-origin: left; }
-.scale::before { content: ""; position: absolute; z-index: 1; left: 0; width: 1.6%; top: 0; bottom: 0; background: #7fe3f2; }
+.scale::before { content: ""; position: absolute; z-index: 1; left: 0; width: .7%; top: 0; bottom: 0; background: #7fe3f2; }
 .mark { position: absolute; top: 1.9rem; }
 .mark b { display: block; font-size: clamp(1.4rem, 2.6vw, 2.1rem); line-height: 1.15; font-weight: 800; }
 .mark.first { left: 0; }

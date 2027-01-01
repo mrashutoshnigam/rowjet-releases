@@ -1,6 +1,6 @@
 # Rowjet
 
-A native database IDE for Windows, macOS and Linux that opens in under a second. It works with SQLite files and SQL Server; PostgreSQL, MySQL and Oracle are planned.
+A native database IDE for Windows that opens in under a second: its window is there within 0.76 seconds. It is also there for macOS, as a preview, and for Linux. It works with SQLite files and SQL Server; PostgreSQL, MySQL and Oracle are planned.
 
 **[Visit the website](https://mrashutoshnigam.github.io/rowjet-releases/)** or **[download the latest version](https://github.com/mrashutoshnigam/rowjet-releases/releases/latest)**
 
@@ -8,16 +8,13 @@ A native database IDE for Windows, macOS and Linux that opens in under a second.
 
 ## How it compares
 
-| Tool | Ready after | Memory | Windows installer |
-| --- | ---: | ---: | ---: |
-| Rowjet | 0.34 s | 61 MB | 13 MB |
-| HeidiSQL 12.23 | 0.71 s | 51 MB | 18 MB |
-| DbGate 7.4.0 | 1.00 s | 229 MB | 151 MB |
-| DBX 0.6.86 | 1.07 s | 249 MB | 38 MB |
-| Beekeeper Studio 6.3.7 | 2.55 s | 711 MB | 282 MB |
-| DBeaver Community 26.3.1 | 3.95 s | 482 MB | 120 MB |
+| Tool | Window opens | Looks finished | Memory | Program folder |
+| --- | ---: | ---: | ---: | ---: |
+| Rowjet | 0.64 s | 1.07 s | 22 MB | 44 MB |
+| HeidiSQL 12.23 | 1.03 s | 1.47 s | 17 MB | 85 MB |
+| SQL Server Management Studio 22.13 | 1.39 s | 2.84 s | 264 MB | 2,933 MB |
 
-We measured this on 1 January 2027 on one Linux computer with a virtual screen. Each time is the middle one of five starts. Installer sizes are those of the Windows downloads. [How we measured](https://mrashutoshnigam.github.io/rowjet-releases/#method) has the details and limits.
+We measured this on 1 January 2027 on one Windows 11 computer. Times and memory are the middle ones of five starts, with no database connected. HeidiSQL opens only its small session manager then. Memory is what Task Manager shows. A window looks finished when Windows has faded it in and the tool has filled it. The 0.76 seconds are until Rowjet hands its first picture to the screen, which 19 of 20 starts managed. [How we measured](https://mrashutoshnigam.github.io/rowjet-releases/#method) has the details and limits.
 
 ## What it does
 

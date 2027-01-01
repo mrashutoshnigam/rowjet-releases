@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Rowjet, a native database IDE for Windows, macOS and Linux</title>
-<meta name="description" content="Rowjet is a native database IDE for SQLite and SQL Server that opens in under a second. See it timed against five other tools.">
+<title>Rowjet, a native database IDE for Windows</title>
+<meta name="description" content="Rowjet is a native database IDE for SQLite and SQL Server that opens in 0.76 seconds on Windows. See it timed against SQL Server Management Studio and HeidiSQL.">
 <meta name="theme-color" content="#3a2a8c">
 <link rel="canonical" href="https://mrashutoshnigam.github.io/rowjet-releases/">
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Rowjet, a native database IDE for Windows, macOS and Linux">
+<meta property="og:title" content="Rowjet, a native database IDE for Windows">
 <meta property="og:description" content="Opens in under a second. For SQLite and SQL Server.">
 <meta property="og:url" content="https://mrashutoshnigam.github.io/rowjet-releases/">
 <meta property="og:image" content="https://mrashutoshnigam.github.io/rowjet-releases/assets/share.png">
@@ -34,12 +34,12 @@
   </nav>
   <div class="intro wrap">
     <h1>Opens in under a second.</h1>
-    <p>Rowjet is a native database IDE for Windows, macOS and Linux. It works with SQLite and SQL Server, and there is no browser inside.</p>
+    <p>Rowjet is a native database IDE for Windows. It works with SQLite and SQL Server, and there is no browser inside. Its window is there within 0.76 seconds.</p>
     <div class="actions">
       <a class="button light" href="#download">Download for Windows</a>
       <a class="button ghost" href="#race">Watch the race</a>
     </div>
-    <p class="fine"><span data-version></span>Free .exe installer for Windows 10 and 11. Also for <a href="#download">macOS and Linux</a></p>
+    <p class="fine"><span data-version></span>Free .exe installer for Windows 10 and 11. Also for <a href="#download">Mac, as a preview, and Linux</a></p>
   </div>
 </header>
 <div class="ground" id="ground">
@@ -54,63 +54,54 @@
     <div class="wrap">
       <div class="racehead">
         <div>
-          <h2>Six database tools, from start to ready</h2>
+          <h2>Three database tools for Windows, from start to open window</h2>
           <p>We started each one five times and took the middle result. Here they run side by side, in real time.</p>
         </div>
-        <div class="clock"><span id="clock" aria-hidden="true">3.95</span> <button type="button" id="again" class="button">Run the race again</button></div>
+        <div class="clock"><span id="clock" aria-hidden="true">1.39</span> <button type="button" id="again" class="button">Run the race again</button></div>
       </div>
-      <ol class="lanes" id="lanes" data-scale="4" aria-label="Time until the window is ready, in seconds">
-        <li class="us" data-time="0.345" style="--v:0.0862"><div class="who"><b>Rowjet</b><span>Rust</span></div><div class="track"><div class="fill"></div><img src="assets/rowjet.png" width="52" height="52" alt=""><div class="time">0.34 s</div></div></li>
-        <li data-time="0.714" style="--v:0.1785"><div class="who"><b>HeidiSQL</b><span>Pascal</span></div><div class="track"><div class="fill"></div><div class="time">0.71 s</div></div></li>
-        <li data-time="1.005" style="--v:0.2512"><div class="who"><b>DbGate</b><span>Electron</span></div><div class="track"><div class="fill"></div><div class="time">1.00 s</div></div></li>
-        <li data-time="1.068" style="--v:0.2670"><div class="who"><b>DBX</b><span>Tauri</span></div><div class="track"><div class="fill"></div><div class="time">1.07 s</div></div></li>
-        <li data-time="2.55" style="--v:0.6375"><div class="who"><b>Beekeeper Studio</b><span>Electron</span></div><div class="track"><div class="fill"></div><div class="time">2.55 s</div></div></li>
-        <li data-time="3.946" style="--v:0.9865"><div class="who"><b>DBeaver Community</b><span>Java</span></div><div class="track"><div class="fill"></div><div class="time">3.95 s</div></div></li>
+      <ol class="lanes" id="lanes" data-scale="1.5" aria-label="Time until the main window opens, in seconds">
+        <li class="us" data-time="0.641" style="--v:0.4273"><div class="who"><b>Rowjet</b><span>Rust</span></div><div class="track"><div class="fill"></div><img src="assets/rowjet.png" width="52" height="52" alt=""><div class="time">0.64 s</div></div></li>
+        <li data-time="1.034" style="--v:0.6893"><div class="who"><b>HeidiSQL</b><span>Pascal</span></div><div class="track"><div class="fill"></div><div class="time">1.03 s</div></div></li>
+        <li data-time="1.386" style="--v:0.9240"><div class="who"><b>SSMS</b><span>SQL Server Management Studio</span></div><div class="track"><div class="fill"></div><div class="time">1.39 s</div></div></li>
       </ol>
-      <div class="ticks" aria-hidden="true"><span style="--v:0.0000">0 s</span><span style="--v:0.2500">1 s</span><span style="--v:0.5000">2 s</span><span style="--v:0.7500">3 s</span><span style="--v:1.0000">4 s</span></div>
-      <p class="fine">Every tool opened with an empty or sample connection list. HeidiSQL opens its session manager first. <a href="#method">How we measured</a></p>
+      <div class="ticks" aria-hidden="true"><span style="--v:0.0000">0 s</span><span style="--v:0.3333">0.5 s</span><span style="--v:0.6667">1 s</span><span style="--v:1.0000">1.5 s</span></div>
+      <p class="fine">The clock stops when the main window opens. Until the window looked finished, Rowjet took 1.07 seconds, HeidiSQL 1.47 and SQL Server Management Studio 2.84. No tool was connected to a database. HeidiSQL opens its small session manager first, and SQL Server Management Studio its Connect window. <a href="#method">How we measured</a></p>
     </div>
   </section>
 
   <section class="weights wrap">
     <div>
       <h2>Light in memory</h2>
-      <p>Rowjet needs about a third of the next tool built with Java or web technology, and about a ninth of the largest. HeidiSQL, the other native program here, needs even less.</p>
+      <p>With one empty tab, Rowjet needs 22 MB, about a twelfth of SQL Server Management Studio (SSMS). HeidiSQL, the other small native program here, needs 17 MB. This is what Task Manager shows.</p>
       <ol class="bars" aria-label="Memory after starting, in megabytes">
-        <li><div class="who">HeidiSQL</div><div class="track"><div class="fill" style="--v:0.0717"></div><div class="time">51 MB</div></div></li>
-        <li class="us"><div class="who">Rowjet</div><div class="track"><div class="fill" style="--v:0.0858"></div><div class="time">61 MB</div></div></li>
-        <li><div class="who">DbGate</div><div class="track"><div class="fill" style="--v:0.3221"></div><div class="time">229 MB</div></div></li>
-        <li><div class="who">DBX</div><div class="track"><div class="fill" style="--v:0.3502"></div><div class="time">249 MB</div></div></li>
-        <li><div class="who">DBeaver</div><div class="track"><div class="fill" style="--v:0.6779"></div><div class="time">482 MB</div></div></li>
-        <li><div class="who">Beekeeper Studio</div><div class="track"><div class="fill" style="--v:1.0000"></div><div class="time">711 MB</div></div></li>
+        <li><div class="who">HeidiSQL</div><div class="track"><div class="fill" style="--v:0.0659"></div><div class="time">17 MB</div></div></li>
+        <li class="us"><div class="who">Rowjet</div><div class="track"><div class="fill" style="--v:0.0825"></div><div class="time">22 MB</div></div></li>
+        <li><div class="who">SSMS</div><div class="track"><div class="fill" style="--v:1.0000"></div><div class="time">264 MB</div></div></li>
       </ol>
     </div>
     <div>
-      <h2>Light to download</h2>
-      <p>The smallest Windows installer of the six. No Java, no copy of Chrome, nothing else to set up.</p>
-      <ol class="bars" aria-label="Size of the Windows installer, in megabytes">
-        <li class="us"><div class="who">Rowjet</div><div class="track"><div class="fill" style="--v:0.0453"></div><div class="time">13 MB</div></div></li>
-        <li><div class="who">HeidiSQL</div><div class="track"><div class="fill" style="--v:0.0647"></div><div class="time">18 MB</div></div></li>
-        <li><div class="who">DBX</div><div class="track"><div class="fill" style="--v:0.1337"></div><div class="time">38 MB</div></div></li>
-        <li><div class="who">DBeaver</div><div class="track"><div class="fill" style="--v:0.4244"></div><div class="time">120 MB</div></div></li>
-        <li><div class="who">DbGate</div><div class="track"><div class="fill" style="--v:0.5354"></div><div class="time">151 MB</div></div></li>
-        <li><div class="who">Beekeeper Studio</div><div class="track"><div class="fill" style="--v:1.0000"></div><div class="time">282 MB</div></div></li>
+      <h2>Light on disk</h2>
+      <p>One program file of 44 MB, in an installer of 13 MB. No Java, no copy of Chrome, nothing else to set up.</p>
+      <ol class="bars" aria-label="Size of the program folder, in megabytes">
+        <li class="us"><div class="who">Rowjet</div><div class="track"><div class="fill" style="--v:0.0151"></div><div class="time">44 MB</div></div></li>
+        <li><div class="who">HeidiSQL</div><div class="track"><div class="fill" style="--v:0.0288"></div><div class="time">85 MB</div></div></li>
+        <li><div class="who">SSMS</div><div class="track"><div class="fill" style="--v:1.0000"></div><div class="time">2,933 MB</div></div></li>
       </ol>
     </div>
   </section>
 
   <section class="million sky">
     <div class="wrap">
-      <h2>Press Run on a million rows. The first are there in 0.04 seconds, and all of them in 2.5.</h2>
-      <div class="scale" role="img" aria-label="Timeline from pressing Run: first rows after 0.04 seconds, all 1,000,000 rows after 2.5 seconds.">
+      <h2>Press Run on a million rows. The first are there in 0.02 seconds, and all of them in 3.</h2>
+      <div class="scale" role="img" aria-label="Timeline from pressing Run: first rows after 0.02 seconds, all 1,000,000 rows after 3 seconds.">
         <div class="span"></div>
-        <div class="mark first"><b>0.04 s</b><span>First rows on screen</span></div>
-        <div class="mark all"><b>2.5 s</b><span>All 1,000,000 rows, with 30 columns each</span></div>
+        <div class="mark first"><b>0.02 s</b><span>First rows on screen</span></div>
+        <div class="mark all"><b>3.0 s</b><span>All 1,000,000 rows, with 30 columns each</span></div>
       </div>
       <div class="facts">
-        <p><strong>Smooth to scroll.</strong> Through all million rows, 95 of 100 frames came within 14.4 ms. None took more than 25 ms.</p>
-        <p><strong>Small in memory.</strong> With every one of the 30 million values loaded, Rowjet used 559 MB. With one empty tab it used 97 MB. Both include loaded files.</p>
-        <p class="fine">The slowest of five runs, on Windows 11 with a Ryzen 7 5700X, 32 GB of memory and a GeForce RTX 4060. The table was in SQLite. Measured on 28 December 2026 with a development version.</p>
+        <p><strong>Smooth to scroll.</strong> Through all million rows, 95 of 100 frames came within 17.2 ms. None took more than 18 ms. The screen shows a new one every 16.7 ms.</p>
+        <p><strong>Small in memory.</strong> With every one of the 30 million values loaded, Rowjet used 465 MB. Task Manager shows the same kind of figure.</p>
+        <p class="fine">The slowest or largest of five runs, on Windows 11 with a Ryzen 7 5700X, 32 GB of memory and a GeForce RTX 4060. The table was in SQLite. In the other four, all rows were there after 2.2 to 2.3 seconds. Measured on 1 January 2027 with the code of version 1.1.0 and one small later change.</p>
       </div>
     </div>
   </section>
@@ -130,7 +121,7 @@
     <div class="why">
       <h2>Why it’s quick</h2>
       <dl>
-        <div><dt>One program, not a bundle</dt><dd>Rowjet runs as a single process. In our test, the tools built with Java or web technology each started five to seven.</dd></div>
+        <div><dt>One program, not a bundle</dt><dd>Rowjet is a single file that runs as a single process. It brings neither a browser nor Java.</dd></div>
         <div><dt>Drawn by your graphics card</dt><dd>Rowjet is written in Rust and draws its window directly. Only the rows you can see are drawn.</dd></div>
         <div><dt>The window never waits</dt><dd>Each tab has its own connection on its own thread. A slow query holds up neither the other tabs nor your typing, and you can stop it at any time.</dd></div>
       </dl>
@@ -169,25 +160,24 @@
     <div class="wrap">
       <h2>How we measured</h2>
       <div class="how">
-        <p>We made Rowjet, so check our work. On 1 January 2027 we took the newest official Linux version of each tool and started it five times on the same computer, one tool at a time and in a changing order. Every tool had been started before, and its first-run questions were answered.</p>
-        <p>“Ready” is when 99.5 percent of the picture on screen matches the finished window. “Memory” is what all processes of a tool allocated for themselves a few seconds later, as a system monitor shows it. The next column adds the program files and libraries they had loaded, including those for drawing without a graphics card. With a graphics card, Rowjet allocated 72 MB.</p>
-        <p>The computer has a Ryzen 7 5700X and 32 GB of memory and runs Zorin OS 18.2. The screen was a virtual one of 1600 by 1000 pixels, which the processor draws without help from the graphics card.</p>
-        <p>The tests ran on Linux because all six tools can be started there the same way. On Windows 11, with a graphics card and a real screen, Rowjet took 0.77 to 0.91 seconds to start. Results on your computer will differ.</p>
+        <p>We made Rowjet, so check our work. On 1 January 2027 we started each tool five times on the same Windows 11 computer, one at a time and in a changing order. Every tool had been started before. We chose tools that are made for Windows.</p>
+        <p>“Opens” is when Windows first shows the main window of a tool. A splash screen, which only SQL Server Management Studio has, doesn’t count.</p>
+        <p>“Looks finished” comes from five more starts. It is when 99.5 percent of the picture on screen matches the finished window. It includes the moment in which Windows fades the window in. Taking the pictures itself slowed Rowjet by about 0.05 seconds. We repeated one start of HeidiSQL, because another window covered it.</p>
+        <p>The 0.76 seconds in the introduction are a third measurement, for Rowjet only: from the start until Rowjet hands its first picture, with the open tab, to the screen. Of 20 starts, 19 took 0.76 seconds or less. The middle one took 0.70 seconds and the slowest 0.81.</p>
+        <p>“Memory” is the middle of five readings of the “private working set”, ten seconds after the start. Task Manager shows the same figure in its list of processes. The next column adds the program files and libraries that Windows can share between programs.</p>
+        <p>The computer has a Ryzen 7 5700X, 32 GB of memory, a GeForce RTX 4060 and a screen of 2560 by 1440 pixels. SQL Server Management Studio (SSMS) was the copy installed there, with its own settings. HeidiSQL was the portable version. Results on your computer will differ.</p>
       </div>
       <div class="scroll" tabindex="0" role="region" aria-label="All results">
       <table>
-        <thead><tr><th scope="col">Tool</th><th scope="col">Built with</th><th scope="col">Ready, middle</th><th scope="col">Fastest to slowest</th><th scope="col">Memory</th><th scope="col">With loaded files</th><th scope="col">Processes</th><th scope="col">Windows installer</th></tr></thead>
+        <thead><tr><th scope="col">Tool</th><th scope="col">Built with</th><th scope="col">Opens, middle</th><th scope="col">Fastest to slowest</th><th scope="col">Looks finished</th><th scope="col">Memory</th><th scope="col">With shared files</th><th scope="col">Program folder</th></tr></thead>
         <tbody>
-          <tr><th scope="row">Rowjet </th><td>Rust</td><td>0.34 s</td><td>0.34 to 0.63 s</td><td>61 MB</td><td>178 MB</td><td>1</td><td>13 MB</td></tr>
-          <tr><th scope="row">HeidiSQL 12.23</th><td>Pascal</td><td>0.71 s</td><td>0.70 to 1.31 s</td><td>51 MB</td><td>76 MB</td><td>2</td><td>18 MB</td></tr>
-          <tr><th scope="row">DbGate 7.4.0</th><td>Electron</td><td>1.00 s</td><td>1.00 to 1.75 s</td><td>229 MB</td><td>407 MB</td><td>6</td><td>151 MB</td></tr>
-          <tr><th scope="row">DBX 0.6.86</th><td>Tauri</td><td>1.07 s</td><td>1.06 to 1.81 s</td><td>249 MB</td><td>412 MB</td><td>5</td><td>38 MB</td></tr>
-          <tr><th scope="row">Beekeeper Studio 6.3.7</th><td>Electron</td><td>2.55 s</td><td>2.52 to 4.10 s</td><td>711 MB</td><td>897 MB</td><td>7</td><td>282 MB</td></tr>
-          <tr><th scope="row">DBeaver Community 26.3.1</th><td>Java</td><td>3.95 s</td><td>3.87 to 4.12 s</td><td>482 MB</td><td>655 MB</td><td>5</td><td>120 MB</td></tr>
+          <tr><th scope="row">Rowjet</th><td>Rust</td><td>0.64 s</td><td>0.62 to 0.74 s</td><td>1.07 s</td><td>22 MB</td><td>75 MB</td><td>44 MB</td></tr>
+          <tr><th scope="row">HeidiSQL 12.23</th><td>Pascal</td><td>1.03 s</td><td>1.00 to 1.19 s</td><td>1.47 s</td><td>17 MB</td><td>49 MB</td><td>85 MB</td></tr>
+          <tr><th scope="row">SSMS 22.13</th><td>Visual Studio</td><td>1.39 s</td><td>1.36 to 1.55 s</td><td>2.84 s</td><td>264 MB</td><td>554 MB</td><td>2,933 MB</td></tr>
         </tbody>
       </table>
       </div>
-      <p class="fine">Rowjet was the code of version 1.1.0, built on this computer shortly before the release. Installer sizes are those of the official Windows downloads. The names of the other tools belong to their owners, who have nothing to do with this page.</p>
+      <p class="fine">Rowjet was the code of version 1.1.0 and one small later change, built on this computer. The program folder of SQL Server Management Studio depends on the parts chosen in its installer. The names of the other tools belong to their owners, who have nothing to do with this page.</p>
     </div>
   </section>
 

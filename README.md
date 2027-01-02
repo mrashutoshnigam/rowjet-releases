@@ -1,6 +1,6 @@
 # Rowjet
 
-A native database IDE for Windows that opens in under a second: its window is there within 0.76 seconds. It is also there for macOS, as a preview, and for Linux. It works with SQLite files and SQL Server; PostgreSQL, MySQL and Oracle are planned.
+A native database IDE for Windows, built for speed: its window is there within 0.76 seconds, and the first rows of a million within 0.02. It is also there for macOS, as a preview, and for Linux. It works with SQLite files and SQL Server; PostgreSQL, MySQL and Oracle are planned.
 
 **[Visit the website](https://mrashutoshnigam.github.io/rowjet-releases/)** or **[download the latest version](https://github.com/mrashutoshnigam/rowjet-releases/releases/latest)**
 

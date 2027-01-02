@@ -3,19 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Rowjet, a native database IDE for Windows</title>
-<meta name="description" content="Rowjet is a native database IDE for SQLite and SQL Server that opens in 0.76 seconds on Windows. See it timed against SQL Server Management Studio and HeidiSQL.">
+<title>Rowjet, built for speed: a native database IDE for Windows</title>
+<meta name="description" content="Rowjet is a native database IDE for SQLite and SQL Server, built for speed: open in 0.76 seconds, first rows of a million in 0.02. See it timed against SQL Server Management Studio and HeidiSQL.">
 <meta name="theme-color" content="#3a2a8c">
 <link rel="canonical" href="https://mrashutoshnigam.github.io/rowjet-releases/">
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Rowjet, a native database IDE for Windows">
-<meta property="og:description" content="Opens in under a second. For SQLite and SQL Server.">
+<meta property="og:title" content="Rowjet, built for speed: a native database IDE for Windows">
+<meta property="og:description" content="Open in 0.76 seconds, first rows of a million in 0.02. For SQLite and SQL Server on Windows.">
 <meta property="og:url" content="https://mrashutoshnigam.github.io/rowjet-releases/">
 <meta property="og:image" content="https://mrashutoshnigam.github.io/rowjet-releases/assets/share.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="The Rowjet logo flying over a table of orders, with the words: Opens in under a second.">
+<meta property="og:image:alt" content="The Rowjet logo flying over a table of orders, with the words: Built for speed.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="assets/fonts/red-hat-display.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/style.css">
@@ -33,8 +33,14 @@
     <a href="#download">Download</a>
   </nav>
   <div class="intro wrap">
-    <h1>Opens in under a second.</h1>
-    <p>Rowjet is a native database IDE for Windows. It works with SQLite and SQL Server, and there is no browser inside. Its window is there within 0.76 seconds.</p>
+    <h1>Built for speed.</h1>
+    <p>Rowjet is a native database IDE for SQLite and SQL Server on Windows. It is written in Rust and drawn by your graphics card, with no browser inside.</p>
+    <dl class="figures">
+      <div><dt>to open the window</dt><dd>0.76 s</dd></div>
+      <div><dt>to the first rows of a million</dt><dd>0.02 s</dd></div>
+      <div><dt>to load all million rows</dt><dd>3 s</dd></div>
+      <div><dt>of memory with an empty tab</dt><dd>22 MB</dd></div>
+    </dl>
     <div class="actions">
       <a class="button light" href="#download">Download for Windows</a>
       <a class="button ghost" href="#race">Watch the race</a>
@@ -124,6 +130,9 @@
         <div><dt>One program, not a bundle</dt><dd>Rowjet is a single file that runs as a single process. It brings neither a browser nor Java.</dd></div>
         <div><dt>Drawn by your graphics card</dt><dd>Rowjet is written in Rust and draws its window directly. Only the rows you can see are drawn.</dd></div>
         <div><dt>The window never waits</dt><dd>Each tab has its own connection on its own thread. A slow query holds up neither the other tabs nor your typing, and you can stop it at any time.</dd></div>
+        <div><dt>Rows show as they arrive</dt><dd>You read the first rows while the database is still sending the rest.</dd></div>
+        <div><dt>Asks only for what you need</dt><dd>A plain <code>SELECT</code> from a table gets a limit of 1,000 rows, so the database doesn’t prepare millions you never look at. One click loads them all, up to 1 GB.</dd></div>
+        <div><dt>Results are packed tightly</dt><dd>Each column is stored in one block, not as millions of separate values. That keeps a large result small in memory.</dd></div>
       </dl>
     </div>
     </div>

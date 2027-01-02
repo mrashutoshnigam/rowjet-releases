@@ -34,7 +34,7 @@
   </nav>
   <div class="intro wrap">
     <h1>Built for speed.</h1>
-    <p>Rowjet is a native database IDE for SQLite and SQL Server on Windows. It is written in Rust and drawn by your graphics card, with no browser inside.</p>
+    <p>Rowjet is a native database IDE for SQLite and SQL Server on Windows. It is written in Rust and drawn by your graphics card.</p>
     <dl class="figures">
       <div><dt>to open the window</dt><dd>0.76 s</dd></div>
       <div><dt>to the first rows of a million</dt><dd>0.02 s</dd></div>
@@ -56,30 +56,26 @@
 </div>
 
 <main>
-  <section class="tour" id="features" aria-labelledby="tour-title">
-    <div class="wrap tourhead">
-      <h2 id="tour-title">Scroll, and watch it work</h2>
-      <p>These are real pictures of Rowjet with a sample database. Your scroll wheel plays them, forwards and back.</p>
-    </div>
+  <section class="tour" id="features" aria-label="Features">
     <div class="deck">
       <div class="chapters">
       <article class="chapter" id="find" data-name="Find" data-frames="find-0 find-1 find-2 find-3 find-4 find-5 find-6" data-focus="0.5 0.3" style="--frames:7">
         <div class="say">
-          <h3>Three letters to any table</h3>
+          <h2>Three letters to any table</h2>
           <p>Press <kbd>Ctrl</kbd> <kbd>P</kbd>, type a few letters, and the table opens with its rows. The same box finds your open tabs, connections and commands.</p>
         </div>
         <img src="assets/tour/small/find-6.webp" srcset="assets/tour/small/find-6.webp 1120w, assets/tour/find-6.webp 2240w" sizes="(min-width: 1256px) 1160px, 94vw" width="2240" height="1440" loading="lazy" alt="The Rowjet window with the table orders open: its columns in the tree at the left, and its first rows in the result.">
       </article>
       <article class="chapter" id="write" data-name="Write" data-frames="write-0 write-1 write-2 write-3 write-4 write-5 write-6 run-0" data-focus="0.5 0.45" style="--frames:8">
         <div class="say">
-          <h3>It knows your names</h3>
+          <h2>It knows your names</h2>
           <p>Tables and columns of this database are suggested as you type. Press <kbd>Ctrl</kbd> <kbd>Enter</kbd> and the rows are below the query.</p>
         </div>
         <img src="assets/tour/small/run-0.webp" srcset="assets/tour/small/run-0.webp 1120w, assets/tour/run-0.webp 2240w" sizes="(min-width: 1256px) 1160px, 94vw" width="2240" height="1440" loading="lazy" alt="A query for the best customers in the editor, and its rows below.">
       </article>
       <article class="chapter" id="million" data-name="Scroll" data-frames="million-0 million-1 million-2 million-3 million-4 million-5 million-6 million-7 million-8 million-9" data-focus="0.5 0.75" style="--frames:10">
         <div class="say">
-          <h3>Keep scrolling. It’s a million rows</h3>
+          <h2>Keep scrolling. It’s a million rows</h2>
           <p>The first rows were on screen 0.02 seconds after Run, and all of them within 3.</p>
           <p>Through the whole table, 95 of 100 frames came within 17.2 ms, so it scrolls as smoothly at row 900,000 as at row 9. <a href="#method">How we measured</a></p>
         </div>
@@ -87,7 +83,7 @@
       </article>
       <article class="chapter" id="guard" data-name="Stay safe" data-frames="guard-0 guard-2 guard-3" data-focus="0.5 0.45" style="--frames:3">
         <div class="say">
-          <h3>Asks before the big mistake</h3>
+          <h2>Asks before the big mistake</h2>
           <p>An <code>UPDATE</code> or <code>DELETE</code> without a <code>WHERE</code> has to be confirmed. In a transaction, you can still roll back.</p>
           <p>The red line marks the database that matters. You choose the colour for each connection, and can make it read-only.</p>
         </div>
@@ -95,7 +91,7 @@
       </article>
       <article class="chapter" id="take" data-name="Take it along" data-frames="run-0 export-0 history-0 history-1 history-2" data-focus="0.4 0.4" style="--frames:5">
         <div class="say">
-          <h3>Out as CSV, JSON or SQL</h3>
+          <h2>Out as CSV, JSON or SQL</h2>
           <p>Export writes the whole result straight to a file, even when the screen shows only the first 1,000 rows.</p>
           <p>Every query of the last 90 days stays searchable, on your computer only.</p>
         </div>
@@ -103,7 +99,7 @@
       </article>
       <article class="chapter" id="looks" data-name="Make it yours" data-frames="run-0 theme-0 theme-1 theme-2 theme-3 theme-4 theme-5" data-focus="0.5 0.4" style="--frames:7">
         <div class="say">
-          <h3>Looks the way you like</h3>
+          <h2>Looks the way you like</h2>
           <p>Five colour themes, each light and dark. Five icon packs, your own fonts, and zoom from 50 to 200 percent.</p>
         </div>
         <img src="assets/tour/small/theme-5.webp" srcset="assets/tour/small/theme-5.webp 1120w, assets/tour/theme-5.webp 2240w" sizes="(min-width: 1256px) 1160px, 94vw" width="2240" height="1440" loading="lazy" alt="The same window in a dark theme.">

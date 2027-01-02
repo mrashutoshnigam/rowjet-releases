@@ -42,9 +42,9 @@ const once = (element, share, run) => {
         pen.fillText(value, x, y + 31);
       };
       const state = states[(i * 5) % states.length];
-      pen.font = '600 36px "Red Hat Text", "Segoe UI", sans-serif';
+      pen.font = '600 36px "Google Sans Flex", "Segoe UI", sans-serif';
       text(`${first[(i * 7) % first.length]} ${second[(i * 4) % second.length]}`, 40, "#26243a");
-      pen.font = '500 36px "Red Hat Text", "Segoe UI", sans-serif';
+      pen.font = '500 36px "Google Sans Flex", "Segoe UI", sans-serif';
       text(cities[(i * 3) % cities.length], 620, "#26243a");
       text(state, 920, inks[state]);
       text((((i * 7919) % 90000) / 100 + 12).toFixed(2), 1390, "#26243a", "right");
@@ -139,7 +139,7 @@ const once = (element, share, run) => {
   fly.hidden = calm.matches || !gl;
   if (!gl) return;
   canvas.addEventListener("webglcontextlost", () => { cancelAnimationFrame(flight); canvas.hidden = true; fly.hidden = true; });
-  document.fonts.load('600 36px "Red Hat Text"').catch(() => {}).then(() => {
+  document.fonts.load('600 36px "Google Sans Flex"').catch(() => {}).then(() => {
     setup();
     draw(at, 0);
     new ResizeObserver(() => { if (!flight) draw(at, 0); }).observe(canvas);
@@ -177,16 +177,109 @@ const once = (element, share, run) => {
   once(lanes, .6, start);
 })();
 
-// The picture of the app in the light and the dark theme.
+// The tour: the scroll position chooses the picture in the window that stays in place.
 (() => {
-  const shot = document.getElementById("shot");
-  const buttons = document.querySelectorAll("[data-theme]");
-  buttons.forEach((button) => button.addEventListener("click", () => {
-    const theme = button.dataset.theme;
-    shot.srcset = `assets/app-${theme}-1200.webp 1200w, assets/app-${theme}.webp 2398w`;
-    shot.src = `assets/app-${theme}.webp`;
-    buttons.forEach((other) => other.setAttribute("aria-pressed", other === button));
-  }));
+  const tour = document.querySelector(".tour");
+  const stage = tour.querySelector(".stage");
+  const canvas = stage.querySelector("canvas");
+  const reel = stage.querySelector(".reel");
+  const pen = canvas.getContext("2d");
+  const narrow = matchMedia("(max-width: 900px)");
+  const WIDTH = 2240;
+  const HEIGHT = 1440;
+  const chapters = [...tour.querySelectorAll(".chapter")].map((part) => {
+    const link = Object.assign(document.createElement("a"), { href: `#${part.id}`, textContent: part.dataset.name });
+    link.setAttribute("aria-label", part.dataset.name);
+    reel.append(link);
+    const [x, y] = part.dataset.focus.split(" ").map(Number);
+    return { part, link, x, y, frames: part.dataset.frames.split(" "), alt: part.querySelector("img").alt };
+  });
+  const pictures = new Map();
+  let wanted = "";
+  let drawn = "";
+  let waiting = 0;
+
+  const draw = (name, { x, y }) => {
+    const picture = pictures.get(name);
+    if (!picture?.ready) return;
+    const dense = Math.min(devicePixelRatio || 1, 2);
+    const width = Math.round(canvas.clientWidth * dense);
+    const height = Math.round(canvas.clientHeight * dense);
+    const key = [name, width, height].join();
+    if (key === drawn || !width || !height) return;
+    drawn = key;
+    if (canvas.width !== width || canvas.height !== height) { canvas.width = width; canvas.height = height; }
+    // On a narrow screen, only the part around the focus, so that its text can be read.
+    const share = narrow.matches ? Math.max(.5, Math.min(1, canvas.clientWidth / 900)) : 1;
+    let w = share;
+    let h = w * (WIDTH / HEIGHT) * (height / width);
+    if (h > 1) { w /= h; h = 1; }
+    const left = Math.min(Math.max(x - w / 2, 0), 1 - w);
+    const top = Math.min(Math.max(y - h / 2, 0), 1 - h);
+    const { naturalWidth: full, naturalHeight: tall } = picture.image;
+    pen.imageSmoothingQuality = "high";
+    pen.drawImage(picture.image, left * full, top * tall, w * full, h * tall, 0, 0, width, height);
+  };
+  const load = (chapter) => {
+    const small = navigator.connection?.saveData || canvas.clientWidth < 560 && (devicePixelRatio || 1) < 1.5;
+    for (const name of chapter.frames) {
+      if (pictures.has(name)) continue;
+      const picture = { image: new Image(), ready: false };
+      pictures.set(name, picture);
+      picture.image.src = `assets/tour/${small ? "small/" : ""}${name}.webp`;
+      picture.image.decode().then(() => { picture.ready = true; if (name === wanted) update(); }, () => {});
+    }
+  };
+
+  const update = () => {
+    waiting = 0;
+    const view = innerHeight;
+    const places = chapters.map(({ part }) => part.getBoundingClientRect());
+    if (places[0].top > view * 1.5 || places.at(-1).bottom < -view) return;
+    // A part begins when its text has come half way up.
+    const middle = view / 2;
+    let now = places.findLastIndex((place) => place.top <= middle);
+    now = Math.max(now, 0);
+    const passed = (place) => Math.min(Math.max((middle - place.top) / place.height, 0), 1);
+    chapters.forEach(({ link }, index) => {
+      link.style.setProperty("--done", passed(places[index]).toFixed(3));
+      if (index === now) link.setAttribute("aria-current", "true");
+      else link.removeAttribute("aria-current");
+    });
+    const chapter = chapters[now];
+    load(chapter);
+    if (chapters[now + 1]) load(chapters[now + 1]);
+    // The first and the last picture stay a little, while the text moves.
+    const through = Math.min(Math.max((passed(places[now]) - .12) / .7, 0), .9999);
+    let index = Math.floor(through * chapter.frames.length);
+    wanted = chapter.frames[index];
+    while (index > 0 && !pictures.get(chapter.frames[index]).ready) index--;
+    canvas.setAttribute("aria-label", chapter.alt);
+    draw(chapter.frames[index], chapter);
+  };
+  const later = () => { waiting ||= requestAnimationFrame(update); };
+  const choose = () => {
+    const play = !calm.matches;
+    tour.classList.toggle("playing", play);
+    stage.hidden = !play;
+    drawn = "";
+    later();
+  };
+  addEventListener("scroll", later, { passive: true });
+  new ResizeObserver(later).observe(canvas);
+  calm.addEventListener("change", choose);
+  choose();
+  // The tour is longer now than when the browser looked for the place in the address.
+  if (location.hash.length > 1) document.getElementById(location.hash.slice(1))?.scrollIntoView({ behavior: "instant" });
+})();
+
+// The visitor's own system comes first.
+(() => {
+  const name = navigator.userAgentData?.platform || navigator.userAgent;
+  const own = /mac/i.test(name) && !navigator.maxTouchPoints ? "macos" : /linux/i.test(name) && !/android/i.test(name) ? "linux" : "windows";
+  const place = document.querySelector(`[data-system="${own}"]`);
+  place.parentElement.prepend(place);
+  document.querySelectorAll("[data-system] .button").forEach((button) => button.classList.toggle("light", place.contains(button)));
 })();
 
 // Points the buttons at the files of the newest release. Without an answer they open its page.
